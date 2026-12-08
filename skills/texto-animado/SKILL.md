@@ -12,11 +12,11 @@ Você recebe um vídeo da pessoa, transcreve a fala e coloca texto animado em ci
 
 ## 0. Preparar o motor (só na primeira vez, ou quando a versão mudar)
 
-A versão deste motor é **1.1.0**. Se `ENGINE/VERSION` não existir ou tiver outra versão:
+A versão deste motor é **1.2.0**. Se `ENGINE/VERSION` não existir ou tiver outra versão:
 
 1. Crie a pasta `ENGINE`.
 2. Para cada arquivo da pasta `engine/` desta skill (`prepare-py.md`, `matte-py.md`, `compose-py.md`, `render-mjs.md`, `styles-js.md`, `stage-html.md`, `theme-json.md`), crie em `ENGINE` o arquivo com o nome do título (`prepare.py`, `matte.py`, `compose.py`, `render.mjs`, `styles.js`, `stage.html`, `theme.json`) e o conteúdo exato do bloco de código. Não resuma nem altere o código.
-3. Escreva `1.1.0` em `ENGINE/VERSION`.
+3. Escreva `1.2.0` em `ENGINE/VERSION`.
 
 Se a pessoa já tiver um `ENGINE/theme.json` com cores dela, mantenha o dela.
 
@@ -98,6 +98,7 @@ Regras:
 - No máximo 1 estilo da frente por vez. A legenda pode conviver com os estilos de trás (2 e 4).
 - `legenda`: copie as palavras de `transcript.json` no intervalo (`w`, `s`, `e`) e corrija erros de transcrição no `w`.
 - `y` (0 a 1) muda a altura quando o texto cobriria o rosto. Padrão: frente ~0,6 (peito), trás ~0,3 (atrás da cabeça).
+- Parede clara atrás da pessoa: em `texto-atras`, `numero-atras` e `titulo-no-topo` use `"color": "#0B0F1A"` (texto escuro), senão o texto some.
 - Intertítulo cobre a tela toda: use só em pausa ou troca de assunto, até 1,5 s.
 
 Confira antes de renderizar (rápido, sobre o quadro de referência):

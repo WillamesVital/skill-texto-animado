@@ -49,7 +49,7 @@ Copie o bloco abaixo, sem alterar nada, para `~/.texto-animado/styles.js`.
       const fs = fit(t, 400, 150, 1040, 0.6);
       const dy = lerp(140, 0, E.out(i));
       return `<div style="position:absolute;left:540px;top:${Y(c, 0.3) + dy}px;transform:translate(-50%,-50%);opacity:${Math.min(i * 1.5, o)};white-space:nowrap">
-        <div class="hero" style="font-size:${fs}px;color:var(--text)">${esc(t)}</div></div>`;
+        <div class="hero" style="font-size:${fs}px;color:${c.color || 'var(--text)'};text-shadow:none">${esc(t)}</div></div>`;
     },
   };
 
@@ -81,7 +81,7 @@ Copie o bloco abaixo, sem alterar nada, para `~/.texto-animado/styles.js`.
       }
       const fs = fit(txt, 760, 260, 1060, 0.58);
       return `<div style="position:absolute;left:540px;top:${Y(c, 0.3)}px;transform:translate(-50%,-50%) scale(${lerp(0.85, 1, E.out(i))});opacity:${Math.min(i, o)};white-space:nowrap">
-        <div class="hero" style="font-size:${fs}px;color:var(--accent);letter-spacing:-0.06em">${esc(txt)}</div></div>`;
+        <div class="hero" style="font-size:${fs}px;color:${c.color || 'var(--accent)'};letter-spacing:-0.06em;text-shadow:none">${esc(txt)}</div></div>`;
     },
   };
 
@@ -241,8 +241,8 @@ Copie o bloco abaixo, sem alterar nada, para `~/.texto-animado/styles.js`.
       const { i, o } = io(lt, d, 0.45);
       const fs = fit(c.text, 84, 52, 1700, 0.55);
       return `<div style="position:absolute;left:72px;right:72px;top:${Y(c, 0.075)}px;opacity:${Math.min(i * 1.5, o)};transform:translateY(${lerp(-40, 0, E.out(i))}px)">
-        ${c.sub ? `<div class="mono" style="font-size:28px;color:var(--accent2);letter-spacing:.14em;margin-bottom:14px">${esc(String(c.sub).toUpperCase())}</div>` : ''}
-        <div class="hero" style="font-size:${fs}px;line-height:1">${esc(c.text)}</div>
+        ${c.sub ? `<div class="mono" style="font-size:28px;color:${c.color ? '#007C8C' : 'var(--accent2)'};letter-spacing:.14em;margin-bottom:14px">${esc(String(c.sub).toUpperCase())}</div>` : ''}
+        <div class="hero" style="font-size:${fs}px;line-height:1;color:${c.color || 'var(--text)'}${c.color ? ';text-shadow:none' : ''}">${esc(c.text)}</div>
         <div style="height:8px;background:var(--accent);margin-top:22px;width:${E.out(clamp((lt - 0.2) / 0.6)) * 100}%"></div></div>`;
     },
   };
