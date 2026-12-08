@@ -9,7 +9,7 @@ Você manda o vídeo. O Claude transcreve a fala, mostra uma galeria com os 20 e
 No Claude Code:
 
 ```
-/plugin marketplace add WillamesVital/texto-animado
+/plugin marketplace add WillamesVital/skill-texto-animado
 /plugin install texto-animado@willames-ia
 ```
 
