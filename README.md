@@ -15,7 +15,7 @@ No Claude Code:
 
 Depois é só pedir: "coloca texto animado nesse vídeo".
 
-Na primeira vez a skill instala o que precisa (`install.sh`): Python 3.10+, Node 18+ e ffmpeg têm que estar no computador.
+Na primeira vez a skill monta o motor em `~/.texto-animado` e pede pra instalar as bibliotecas. Precisa ter no computador: [ffmpeg](https://ffmpeg.org/download.html), [Node.js 18+](https://nodejs.org) e [Python 3.10+](https://www.python.org/downloads/).
 
 ## Os 20 estilos
 
@@ -31,20 +31,22 @@ Na primeira vez a skill instala o que precisa (`install.sh`): Python 3.10+, Node
 
 ## Como funciona
 
-1. `prepare.py`: transcrição com tempo de cada palavra (faster-whisper).
-2. `render.mjs gallery`: galeria dos 20 estilos num quadro do seu vídeo.
+1. Transcrição com tempo de cada palavra (faster-whisper).
+2. Galeria dos 20 estilos num quadro do seu vídeo.
 3. Você escolhe: um estilo só, vários, ou deixa o Claude escolher.
-4. `matte.py`: recorte da pessoa (MediaPipe), só se usar estilo "atrás".
-5. `render.mjs video` + `compose.py`: camadas de texto (Playwright) e montagem final (ffmpeg).
+4. Recorte da pessoa (MediaPipe), só se usar estilo "atrás".
+5. Camadas de texto (Playwright) e montagem final (ffmpeg).
+
+O código do motor fica em Markdown, em `skills/texto-animado/engine/`, e o Claude monta os arquivos no seu computador na primeira vez.
 
 Tudo roda no seu computador, sem API paga.
 
 ## Suas cores
 
-Edite `skills/texto-animado/theme.json`. O padrão é a paleta do @willames.ia (navy, lime, cyan).
+Edite `~/.texto-animado/theme.json` depois da primeira execução. O padrão é a paleta do @willames.ia (navy, lime, cyan).
 
 ## Créditos
 
 Feito por [@willames.ia](https://www.instagram.com/willames.ia/). Licença MIT.
-Fontes: Bricolage Grotesque, DM Sans, DM Mono, Caveat e Instrument Serif (SIL Open Font License).
+Fontes do Google Fonts (carregadas na hora do render): Bricolage Grotesque, DM Sans, DM Mono, Caveat e Instrument Serif.
 Recorte: modelo Selfie Multiclass do MediaPipe (Google), baixado na primeira execução.

@@ -1,6 +1,14 @@
+# stage.html
+
+Palco HTML onde os estilos são desenhados.
+
+Copie o bloco abaixo, sem alterar nada, para `~/.texto-animado/stage.html`.
+
+~~~~html
 <!doctype html>
 <html><head><meta charset="utf-8">
-<link rel="stylesheet" href="../assets/fonts/fonts.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;800&family=DM+Sans:wght@400;700&family=DM+Mono:wght@500&family=Caveat:wght@700&family=Instrument+Serif:ital@0;1&display=block">
 <style>
 :root{
   /* tema padrão @willames.ia (paleta Noite). Troque em theme.json */
@@ -53,3 +61,4 @@ window.setup = function (plan, stageH, theme) {
 };
 </script>
 </body></html>
+~~~~

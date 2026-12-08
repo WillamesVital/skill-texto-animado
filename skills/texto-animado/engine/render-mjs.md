@@ -1,3 +1,10 @@
+# render.mjs
+
+Render das camadas de texto com Playwright (galeria, vídeo, quadro de conferência).
+
+Copie o bloco abaixo, sem alterar nada, para `~/.texto-animado/render.mjs`.
+
+~~~~javascript
 // Render das camadas de texto (PNG com transparência) via Playwright.
 //   node render.mjs gallery WORK            -> WORK/gallery.png (20 estilos sobre um quadro do vídeo)
 //   node render.mjs video   WORK [--fast]   -> WORK/front.mov e WORK/back.mov (qtrle com alfa)
@@ -12,7 +19,7 @@ const HERE = path.dirname(fileURLToPath(import.meta.url));
 const [mode, work, ...rest] = process.argv.slice(2);
 if (!mode || !work) { console.error('uso: node render.mjs gallery|video|still WORK'); process.exit(1); }
 const info = JSON.parse(fs.readFileSync(path.join(work, 'info.json'), 'utf8'));
-const themeFile = path.join(HERE, '..', 'theme.json');
+const themeFile = path.join(HERE, 'theme.json');
 const theme = fs.existsSync(themeFile) ? JSON.parse(fs.readFileSync(themeFile, 'utf8')) : {};
 const stageH = Math.round(1080 * info.height / info.width);
 
@@ -45,6 +52,7 @@ async function open(dsf) {
   const page = await browser.newPage({ viewport: { width: 1080, height: stageH }, deviceScaleFactor: dsf });
   await page.goto('file://' + path.join(HERE, 'stage.html'));
   await page.evaluate(async () => { await document.fonts.ready; });
+  await page.evaluate(async () => { for (const f of ['800 40px "Bricolage Grotesque"','400 40px "DM Sans"','500 40px "DM Mono"','700 40px Caveat','italic 40px "Instrument Serif"','40px "Instrument Serif"']) await document.fonts.load(f, 'Aá'); });
   return { browser, page };
 }
 
@@ -133,8 +141,10 @@ async function still(out, t) {
   await page.waitForTimeout(200);
   await page.evaluate((t) => window.renderAt(t), t);
   await page.locator('#stage').screenshot({ path: out });
+  await browser.close();
 }
 
 if (mode === 'gallery') await gallery();
 else if (mode === 'video') await video(rest.includes('--fast'));
 else if (mode === 'still') await still(rest[0], parseFloat(rest[1]));
+~~~~

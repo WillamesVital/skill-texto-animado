@@ -1,3 +1,10 @@
+# theme.json
+
+Cores. Edite pra usar a identidade visual da pessoa.
+
+Copie o bloco abaixo, sem alterar nada, para `~/.texto-animado/theme.json`.
+
+~~~~json
 {
   "bg": "#0B0F1A",
   "card": "#111827",
@@ -9,3 +16,4 @@
   "accent2": "#00E5FF",
   "on-accent": "#0B0F1A"
 }
+~~~~

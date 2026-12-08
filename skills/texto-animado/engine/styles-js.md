@@ -1,3 +1,10 @@
+# styles.js
+
+Os 20 estilos de texto animado.
+
+Copie o bloco abaixo, sem alterar nada, para `~/.texto-animado/styles.js`.
+
+~~~~javascript
 // 20 estilos de texto animado. Cada estilo desenha um "cue" num tempo local (lt, segundos desde o início do cue).
 // Coordenadas: palco de 1080 px de largura; altura = 1080 * (altura/largura do vídeo).
 // Determinístico: a mesma entrada sempre gera o mesmo quadro (necessário pro render quadro a quadro).
@@ -366,3 +373,4 @@
     return { front: front.length > 0, back: back.length > 0 };
   };
 })();
+~~~~

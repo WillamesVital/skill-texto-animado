@@ -1,4 +1,10 @@
-#!/usr/bin/env python3
+# compose.py
+
+Montagem final: vídeo + camada de trás + pessoa recortada + camada da frente.
+
+Copie o bloco abaixo, sem alterar nada, para `~/.texto-animado/compose.py`.
+
+~~~~python
 """Passo final: junta vídeo + camada de trás + pessoa recortada + camada da frente.
 
 Uso: python3 compose.py WORKDIR SAIDA.mp4
@@ -51,3 +57,4 @@ def main():
 
 if __name__ == "__main__":
     main()
+~~~~

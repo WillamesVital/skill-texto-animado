@@ -7,24 +7,45 @@ description: Coloca texto animado em vídeo vertical (Reels, TikTok, Shorts) com
 
 Você recebe um vídeo da pessoa, transcreve a fala e coloca texto animado em cima, num dos 20 estilos. Fale sempre em pt-BR, frases curtas.
 
-Pasta da skill = `SKILL_DIR` (onde está este arquivo). Pasta de trabalho = `WORK` (crie uma por vídeo, ex. `./texto-animado-work/<nome>`).
+- `ENGINE` = `~/.texto-animado` (no Windows, `%USERPROFILE%\.texto-animado`). É onde o motor fica instalado.
+- `WORK` = pasta de trabalho, uma por vídeo, ex. `./texto-animado-work/<nome-do-video>`.
 
-## 0. Dependências (só na primeira vez)
+## 0. Preparar o motor (só na primeira vez, ou quando a versão mudar)
 
-Se `SKILL_DIR/node_modules/playwright` não existir ou `python3 -c "import faster_whisper, mediapipe"` falhar, rode `bash SKILL_DIR/install.sh`. Precisa de ffmpeg, Node 18+ e Python 3.10+.
+A versão deste motor é **1.1.0**. Se `ENGINE/VERSION` não existir ou tiver outra versão:
+
+1. Crie a pasta `ENGINE`.
+2. Para cada arquivo da pasta `engine/` desta skill (`prepare-py.md`, `matte-py.md`, `compose-py.md`, `render-mjs.md`, `styles-js.md`, `stage-html.md`, `theme-json.md`), crie em `ENGINE` o arquivo com o nome do título (`prepare.py`, `matte.py`, `compose.py`, `render.mjs`, `styles.js`, `stage.html`, `theme.json`) e o conteúdo exato do bloco de código. Não resuma nem altere o código.
+3. Escreva `1.1.0` em `ENGINE/VERSION`.
+
+Se a pessoa já tiver um `ENGINE/theme.json` com cores dela, mantenha o dela.
+
+Depois confira as ferramentas. Se faltar alguma, mostre o link oficial de instalação e espere a pessoa instalar:
+- ffmpeg: https://ffmpeg.org/download.html
+- Node.js 18 ou mais novo: https://nodejs.org
+- Python 3.10 ou mais novo: https://www.python.org/downloads/
+
+Com as três instaladas, instale as bibliotecas (peça autorização antes):
+
+```bash
+python3 -m pip install faster-whisper mediapipe pillow numpy
+cd ~/.texto-animado && npm install playwright && npx playwright install chromium
+```
+
+No Linux sem interface gráfica, o MediaPipe também precisa de `libegl1` e `libgles2` do sistema.
 
 ## 1. Peça o vídeo
 
-Pergunte: "Me manda o vídeo (caminho do arquivo ou anexo)." Funciona melhor com vídeo vertical, pessoa falando pra câmera, de 10 s a 90 s.
+Pergunte: "Me manda o vídeo (caminho do arquivo ou anexo)." Funciona melhor com vídeo vertical, pessoa falando pra câmera, de 10 s a 90 s, sem texto na tela.
 
 ## 2. Processe
 
 ```bash
-python3 SKILL_DIR/scripts/prepare.py VIDEO WORK --lang pt
-node SKILL_DIR/engine/render.mjs gallery WORK
+python3 ~/.texto-animado/prepare.py VIDEO WORK --lang pt
+node ~/.texto-animado/render.mjs gallery WORK
 ```
 
-Isso gera `WORK/transcript.txt` (fala com tempo), `WORK/transcript.json` (tempo por palavra) e `WORK/gallery.png` (os 20 estilos aplicados num quadro do próprio vídeo). Use `--model medium` se a transcrição vier com erros.
+Isso gera `WORK/transcript.txt` (fala com tempo), `WORK/transcript.json` (tempo de cada palavra) e `WORK/gallery.png` (os 20 estilos aplicados num quadro do próprio vídeo). Use `--model medium` se a transcrição vier com erros. A primeira execução baixa o modelo de transcrição.
 
 ## 3. A pessoa escolhe o estilo
 
@@ -34,9 +55,7 @@ Mostre `gallery.png` e a transcrição. Pergunte, com as opções numeradas:
 2. **Mistura**: ela diz os números (ex.: "1, 2, 17 e 20") e você distribui pelas falas.
 3. **Você escolhe**: monta a edição com os estilos que combinam com cada frase.
 
-Pergunte também, se não estiver claro: quais palavras destacar, e se tem algum número, nome ou alvo na tela (pra seta/etiqueta).
-
-Estilos (id → nome):
+Se não estiver claro, pergunte também quais palavras destacar e se tem algum ponto na tela pra seta ou etiqueta.
 
 | # | id | nome | uso |
 |---|----|------|-----|
@@ -44,13 +63,13 @@ Estilos (id → nome):
 | 2 | texto-atras | Texto atrás | palavra grande ATRÁS da pessoa (camada de trás) |
 | 3 | texto-vazado | Texto vazado | palavra com eco em contorno |
 | 4 | numero-atras | Número atrás | número grande atrás da pessoa, contando |
-| 5 | manchete | Manchete correndo | faixas rolando, urgência |
+| 5 | manchete | Manchete correndo | faixas rolando; `sub` = 2ª faixa |
 | 6 | manuscrita | Manuscrita | frase curta, tom pessoal |
 | 7 | citacao | Citação | frase marcante; `sub` = autor |
 | 8 | texto-em-arco | Texto em arco | texto girando em círculo |
 | 9 | texto-de-vidro | Texto de vidro | cartão translúcido; `sub` opcional |
 | 10 | intertitulo | Intertítulo | tela cheia de capítulo; `sub` = "Parte 2" |
-| 11 | seta-com-nota | Seta com nota | aponta pra algo; `x`,`y` = alvo (0–1) |
+| 11 | seta-com-nota | Seta com nota | aponta pra algo; `x`,`y` = alvo (0 a 1) |
 | 12 | etiqueta | Etiqueta | rótulo ligado a um ponto; `x`,`y` = ponto |
 | 13 | card | Card | dica/explicação; `tag`, `sub` opcionais |
 | 14 | titulo-no-topo | Título no topo | tema fixo no topo; `sub` = série |
@@ -74,36 +93,36 @@ Escreva `WORK/plan.json`:
 ```
 
 Regras:
-- `start`/`end` em segundos, tirados de `transcript.json` (início da palavra falada até o começo da próxima ideia). Mínimo 0,7 s por cue.
-- Texto curto: 1–3 palavras nos estilos de impacto, até ~8 palavras em card, citação, vidro e marca-texto.
-- No máximo 1 estilo da frente por vez. Legenda pode conviver com estilo de trás (2 e 4), mas não com outro da frente na mesma altura.
-- `legenda`: copie as palavras de `transcript.json` no intervalo (`w`, `s`, `e`). Corrija erros de transcrição no `w`.
-- `y` (0–1) muda a altura quando o texto cobriria o rosto. Padrão: frente ~0,6 (peito), trás ~0,3 (atrás da cabeça).
+- `start` e `end` em segundos, tirados de `transcript.json`. Mínimo 0,7 s por item.
+- Texto curto: 1 a 3 palavras nos estilos de impacto, até ~8 palavras em card, citação, vidro e marca-texto.
+- No máximo 1 estilo da frente por vez. A legenda pode conviver com os estilos de trás (2 e 4).
+- `legenda`: copie as palavras de `transcript.json` no intervalo (`w`, `s`, `e`) e corrija erros de transcrição no `w`.
+- `y` (0 a 1) muda a altura quando o texto cobriria o rosto. Padrão: frente ~0,6 (peito), trás ~0,3 (atrás da cabeça).
 - Intertítulo cobre a tela toda: use só em pausa ou troca de assunto, até 1,5 s.
 
 Confira antes de renderizar (rápido, sobre o quadro de referência):
 
 ```bash
-node SKILL_DIR/engine/render.mjs still WORK WORK/check.png 3.2
+node ~/.texto-animado/render.mjs still WORK WORK/check.png 3.2
 ```
 
 ## 5. Renderize
 
 ```bash
-# só se o plano usar texto-atras ou numero-atras:
-python3 SKILL_DIR/scripts/matte.py VIDEO WORK
-node SKILL_DIR/engine/render.mjs video WORK        # --fast = mais rápido, texto um pouco menos nítido
-python3 SKILL_DIR/scripts/compose.py WORK WORK/final.mp4
+# só se o plano usar texto-atras ou numero-atras (baixa o modelo de recorte na 1ª vez):
+python3 ~/.texto-animado/matte.py VIDEO WORK
+node ~/.texto-animado/render.mjs video WORK
+python3 ~/.texto-animado/compose.py WORK WORK/final.mp4
 ```
 
-Tempo médio (CPU, vídeo de 30 s): recorte ~1 min, texto ~2 min.
+`--fast` no render deixa mais rápido, com texto um pouco menos nítido. Tempo médio num vídeo de 30 s: recorte ~1 min, texto ~2 min.
 
 ## 6. Entregue
 
-Mande `final.mp4` e ofereça ajustes: trocar estilo de um trecho, mudar texto, mudar altura, trocar cores. Para ajustar, edite `plan.json` e rode de novo só o passo 5 (o recorte não precisa refazer).
+Mande `final.mp4` e ofereça ajustes: trocar o estilo de um trecho, mudar texto, altura ou cores. Pra ajustar, edite `plan.json` e rode só o passo 5 de novo (o recorte não precisa refazer).
 
 ## Cores
 
-`SKILL_DIR/theme.json` define as cores (padrão: navy, lime, cyan). Pra trocar a identidade visual, edite só esse arquivo.
+`~/.texto-animado/theme.json` define as cores (padrão: navy, lime e cyan do @willames.ia). Pra usar outra identidade visual, edite só esse arquivo.
 
 Feito por @willames.ia.

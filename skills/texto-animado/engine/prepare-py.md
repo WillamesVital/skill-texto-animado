@@ -1,4 +1,10 @@
-#!/usr/bin/env python3
+# prepare.py
+
+Passo 1: analisa o vídeo, transcreve palavra a palavra, tira o quadro de referência.
+
+Copie o bloco abaixo, sem alterar nada, para `~/.texto-animado/prepare.py`.
+
+~~~~python
 """Passo 1: analisa o vídeo, extrai áudio, transcreve palavra a palavra e tira um quadro de referência.
 
 Uso: python3 prepare.py VIDEO WORKDIR [--model small] [--lang pt]
@@ -77,3 +83,4 @@ def main():
 
 if __name__ == "__main__":
     main()
+~~~~

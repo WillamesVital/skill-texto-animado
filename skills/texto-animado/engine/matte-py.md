@@ -1,4 +1,10 @@
-#!/usr/bin/env python3
+# matte.py
+
+Recorte da pessoa (MediaPipe), usado pelos estilos "atrás".
+
+Copie o bloco abaixo, sem alterar nada, para `~/.texto-animado/matte.py`.
+
+~~~~python
 """Recorte da pessoa (MediaPipe selfie multiclass), usado pelos estilos "atrás".
 
 Uso: python3 matte.py VIDEO WORKDIR   -> WORKDIR/matte.mp4 (máscara em tons de cinza, mesmo tamanho/fps do vídeo)
@@ -10,7 +16,7 @@ import numpy as np
 HERE = os.path.dirname(os.path.abspath(__file__))
 MODEL_URL = ("https://storage.googleapis.com/mediapipe-models/image_segmenter/"
              "selfie_multiclass_256x256/float32/latest/selfie_multiclass_256x256.tflite")
-MODEL = os.path.join(HERE, "..", "assets", "selfie_multiclass_256x256.tflite")
+MODEL = os.path.join(HERE, "selfie_multiclass_256x256.tflite")
 
 
 def _model():
@@ -93,3 +99,4 @@ def main():
 
 if __name__ == "__main__":
     main()
+~~~~
