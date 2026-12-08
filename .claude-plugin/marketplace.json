@@ -1,0 +1,12 @@
+{
+  "name": "willames-ia",
+  "description": "Plugins do @willames.ia pra criar conteúdo com IA",
+  "owner": { "name": "Willames Vital", "url": "https://github.com/WillamesVital" },
+  "plugins": [
+    {
+      "name": "texto-animado",
+      "source": "./",
+      "description": "Texto animado em vídeo vertical: 20 estilos, texto atrás da pessoa, legenda palavra por palavra."
+    }
+  ]
+}
