@@ -47,6 +47,6 @@ Edite `~/.texto-animado/theme.json` depois da primeira execução. O padrão é 
 
 ## Créditos
 
-Feito por [@willames.ia](https://www.instagram.com/willames.ia/). Licença MIT.
+Feito por [@willames.ia](https://www.instagram.com/willames.ia/). Licença MIT. [Privacidade](PRIVACY.md).
 Fontes do Google Fonts (carregadas na hora do render): Bricolage Grotesque, DM Sans, DM Mono, Caveat e Instrument Serif.
 Recorte: modelo Selfie Multiclass do MediaPipe (Google), baixado na primeira execução.
